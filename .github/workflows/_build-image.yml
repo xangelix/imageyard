@@ -1,0 +1,327 @@
+name: Reusable OCI Image Builder (Podman)
+
+on:
+  workflow_call:
+    inputs:
+      image_name:
+        description: "Image path under ghcr.io/<owner>/<repo>/ (e.g. cachyos/znver4/vulkan/llamacpp)"
+        required: true
+        type: string
+      recipe:
+        description: "Folder under images/ containing Containerfile (defaults to image_name)"
+        required: false
+        default: ""
+        type: string
+      build_args:
+        description: "Optional newline-separated KEY=VALUE build arguments"
+        required: false
+        default: ""
+        type: string
+      build_contexts:
+        description: "Optional newline-separated NAME=PATH named build contexts"
+        required: false
+        default: ""
+        type: string
+      target:
+        description: "Optional Containerfile build target stage"
+        required: false
+        default: ""
+        type: string
+      prebuilt_artifact:
+        description: "Optional GitHub Actions artifact name mounted as --build-context artifacts=<dir>"
+        required: false
+        default: ""
+        type: string
+      prebuilt_upstream_sha:
+        description: "Optional pre-resolved upstream commit SHA (skips git ls-remote when set)"
+        required: false
+        default: ""
+        type: string
+      upstream_repo:
+        description: "Optional upstream GitHub repo (owner/repo) for commit tagging"
+        required: false
+        default: ""
+        type: string
+      upstream_branch:
+        description: "Upstream branch to track when upstream_repo is set"
+        required: false
+        default: "main"
+        type: string
+      platform:
+        description: "Target build platform"
+        required: false
+        default: "linux/amd64"
+        type: string
+      smoke_test_args:
+        description: "Optional arguments passed to 'podman run --rm <image>' before pushing"
+        required: false
+        default: ""
+        type: string
+      ldd_check_globs:
+        description: "Optional space-separated binary/library globs verified with ldd inside the built image"
+        required: false
+        default: ""
+        type: string
+      requires_isa:
+        description: "Optional minimum x86-64 ISA level required to execute container binaries (e.g. v4)"
+        required: false
+        default: ""
+        type: string
+      reclaim_disk:
+        description: "Reclaim runner root disk space before building large images (e.g. ROCm)"
+        required: false
+        default: false
+        type: boolean
+      retention_count:
+        description: "Number of tagged versions to keep on GHCR (in addition to latest)"
+        required: false
+        default: 14
+        type: number
+    outputs:
+      digest:
+        description: "Published OCI manifest digest"
+        value: ${{ jobs.build-and-push.outputs.digest }}
+      image_ref:
+        description: "Published GHCR image repository reference"
+        value: ${{ jobs.build-and-push.outputs.image_ref }}
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    concurrency:
+      group: build-${{ inputs.image_name }}
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      digest: ${{ steps.push.outputs.digest }}
+      image_ref: ${{ steps.meta.outputs.image_ref }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Reclaim runner disk space
+        if: ${{ inputs.reclaim_disk }}
+        run: |
+          set -euo pipefail
+          echo "=== Disk space before cleanup ==="
+          df -h /
+          sudo rm -rf \
+            /usr/local/lib/android \
+            /opt/hostedtoolcache/CodeQL \
+            /opt/ghc \
+            /usr/local/.ghcup \
+            /usr/share/dotnet \
+            /usr/share/swift \
+            /usr/local/share/boost \
+            /opt/az \
+            /usr/lib/jvm \
+            /usr/share/miniconda \
+            /usr/local/julia* \
+            /usr/local/share/chromium \
+            /usr/local/share/powershell
+          if command -v docker >/dev/null 2>&1; then
+            sudo docker system prune -af --volumes || true
+          fi
+          echo "=== Disk space after cleanup ==="
+          df -h /
+
+      - name: Download prebuilt artifacts
+        if: ${{ inputs.prebuilt_artifact != '' }}
+        uses: actions/download-artifact@v8
+        with:
+          name: ${{ inputs.prebuilt_artifact }}
+          path: ${{ runner.temp }}/prebuilt-download
+
+      - name: Unpack prebuilt artifacts (preserving symlinks & permissions)
+        if: ${{ inputs.prebuilt_artifact != '' }}
+        run: |
+          set -euo pipefail
+          mkdir -p "${RUNNER_TEMP}/prebuilt-artifacts"
+          tar -xf "${RUNNER_TEMP}/prebuilt-download/artifacts.tar" -C "${RUNNER_TEMP}/prebuilt-artifacts"
+
+      - name: Resolve metadata
+        id: meta
+        env:
+          IMAGE_NAME: ${{ inputs.image_name }}
+          RECIPE: ${{ inputs.recipe }}
+          UPSTREAM_REPO: ${{ inputs.upstream_repo }}
+          UPSTREAM_BRANCH: ${{ inputs.upstream_branch }}
+          PREBUILT_UPSTREAM_SHA: ${{ inputs.prebuilt_upstream_sha }}
+        run: |
+          set -euo pipefail
+          # Images live under the repository: ghcr.io/<owner>/<repo>/<image path>.
+          NAMESPACE="${GITHUB_REPOSITORY,,}"
+          IMAGE_REF="ghcr.io/${NAMESPACE}/${IMAGE_NAME}"
+          RECIPE_DIR="${RECIPE:-${IMAGE_NAME}}"
+          DATE_TAG="$(date -u +%Y-%m-%d)"
+          CREATED_ISO="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+
+          FULL_SHA="${PREBUILT_UPSTREAM_SHA}"
+          SHORT_SHA=""
+
+          if [[ -n "${UPSTREAM_REPO}" && -z "${FULL_SHA}" ]]; then
+            FULL_SHA="$(git ls-remote "https://github.com/${UPSTREAM_REPO}.git" "refs/heads/${UPSTREAM_BRANCH}" | awk '{print $1}')"
+            if [[ -z "${FULL_SHA}" ]]; then
+              echo "Failed to resolve ${UPSTREAM_REPO}@${UPSTREAM_BRANCH}" >&2
+              exit 1
+            fi
+          fi
+          if [[ -n "${FULL_SHA}" ]]; then
+            SHORT_SHA="${FULL_SHA:0:7}"
+          fi
+
+          {
+            echo "owner=${NAMESPACE%%/*}"
+            echo "package=${NAMESPACE#*/}/${IMAGE_NAME}"
+            echo "image_ref=${IMAGE_REF}"
+            echo "recipe_dir=${RECIPE_DIR}"
+            echo "date_tag=${DATE_TAG}"
+            echo "created_iso=${CREATED_ISO}"
+            echo "full_sha=${FULL_SHA}"
+            echo "short_sha=${SHORT_SHA}"
+          } >> "${GITHUB_OUTPUT}"
+
+      - name: Log in to GHCR
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          podman --version
+          printf '%s' "${GITHUB_TOKEN}" | podman login ghcr.io -u "${GITHUB_ACTOR}" --password-stdin
+
+      - name: Build OCI image with Podman
+        env:
+          IMAGE_NAME: ${{ inputs.image_name }}
+          RECIPE_DIR: ${{ steps.meta.outputs.recipe_dir }}
+          UPSTREAM_REPO: ${{ inputs.upstream_repo }}
+          PLATFORM: ${{ inputs.platform }}
+          TARGET: ${{ inputs.target }}
+          BUILD_ARGS: ${{ inputs.build_args }}
+          BUILD_CONTEXTS: ${{ inputs.build_contexts }}
+          PREBUILT_ARTIFACT: ${{ inputs.prebuilt_artifact }}
+          PREBUILT_DIR: ${{ runner.temp }}/prebuilt-artifacts
+          CREATED_ISO: ${{ steps.meta.outputs.created_iso }}
+          FULL_SHA: ${{ steps.meta.outputs.full_sha }}
+        run: |
+          set -euo pipefail
+          BUILD_CMD=(
+            podman build
+            --format oci
+            --platform "${PLATFORM}"
+            --pull=always
+            --no-cache
+            --file "images/${RECIPE_DIR}/Containerfile"
+            --label "org.opencontainers.image.title=${IMAGE_NAME}"
+            --label "org.opencontainers.image.source=https://github.com/${GITHUB_REPOSITORY}"
+            --label "org.opencontainers.image.created=${CREATED_ISO}"
+            --label "org.opencontainers.image.revision=${FULL_SHA:-${GITHUB_SHA}}"
+          )
+
+          if [[ -n "${TARGET}" ]]; then
+            BUILD_CMD+=(--target "${TARGET}")
+          fi
+
+          if [[ -n "${UPSTREAM_REPO}" ]]; then
+            BUILD_CMD+=(
+              --label "org.opencontainers.image.url=https://github.com/${UPSTREAM_REPO}"
+              --build-arg "UPSTREAM_REF=${FULL_SHA}"
+            )
+          fi
+
+          if [[ -n "${BUILD_ARGS}" ]]; then
+            while IFS= read -r arg; do
+              [[ -z "${arg}" ]] && continue
+              BUILD_CMD+=(--build-arg "${arg}")
+            done <<< "${BUILD_ARGS}"
+          fi
+
+          if [[ -n "${BUILD_CONTEXTS}" ]]; then
+            while IFS= read -r ctx; do
+              [[ -z "${ctx}" ]] && continue
+              BUILD_CMD+=(--build-context "${ctx}")
+            done <<< "${BUILD_CONTEXTS}"
+          fi
+
+          if [[ -n "${PREBUILT_ARTIFACT}" ]]; then
+            BUILD_CMD+=(--build-context "artifacts=${PREBUILT_DIR}")
+          fi
+
+          BUILD_CMD+=(-t "localhost/${IMAGE_NAME}:build" "images/${RECIPE_DIR}")
+          "${BUILD_CMD[@]}"
+
+      - name: Verify dynamic libraries & smoke-test built image
+        if: ${{ inputs.smoke_test_args != '' || inputs.ldd_check_globs != '' }}
+        env:
+          IMAGE_NAME: ${{ inputs.image_name }}
+          SMOKE_TEST_ARGS: ${{ inputs.smoke_test_args }}
+          LDD_CHECK_GLOBS: ${{ inputs.ldd_check_globs }}
+          REQUIRES_ISA: ${{ inputs.requires_isa }}
+        run: |
+          set -euo pipefail
+          if [[ "${REQUIRES_ISA}" == "v4" ]] && ! /lib64/ld-linux-x86-64.so.2 --help 2>/dev/null | grep -q 'x86-64-v4 (supported'; then
+            echo "Runner CPU lacks x86-64-v4; skipping in-container ldd/smoke execution for ${IMAGE_NAME}."
+            exit 0
+          fi
+
+          if [[ -n "${LDD_CHECK_GLOBS}" ]]; then
+            podman run --rm --entrypoint /bin/sh "localhost/${IMAGE_NAME}:build" -eu -c '
+              for f in '"${LDD_CHECK_GLOBS}"'; do
+                out="$(ldd "$f" 2>&1)" || { printf "%s\n" "$out" >&2; exit 1; }
+                if printf "%s\n" "$out" | grep -q "not found"; then
+                  printf "Missing shared library for %s:\n%s\n" "$f" "$out" >&2
+                  exit 1
+                fi
+              done
+            '
+          fi
+
+          if [[ -n "${SMOKE_TEST_ARGS}" ]]; then
+            read -r -a TEST_ARGS <<< "${SMOKE_TEST_ARGS}"
+            podman run --rm "localhost/${IMAGE_NAME}:build" "${TEST_ARGS[@]}"
+          fi
+
+      - name: Push OCI tags to GHCR
+        id: push
+        env:
+          IMAGE_NAME: ${{ inputs.image_name }}
+          IMAGE_REF: ${{ steps.meta.outputs.image_ref }}
+          DATE_TAG: ${{ steps.meta.outputs.date_tag }}
+          SHORT_SHA: ${{ steps.meta.outputs.short_sha }}
+        run: |
+          set -euo pipefail
+          TAGS=(
+            "${IMAGE_REF}:latest"
+            "${IMAGE_REF}:${DATE_TAG}"
+          )
+          if [[ -n "${SHORT_SHA}" ]]; then
+            TAGS+=(
+              "${IMAGE_REF}:${DATE_TAG}-${SHORT_SHA}"
+              "${IMAGE_REF}:${SHORT_SHA}"
+            )
+          fi
+
+          DIGEST_FILE="$(mktemp)"
+          trap 'rm -f "${DIGEST_FILE}"' EXIT
+
+          for idx in "${!TAGS[@]}"; do
+            echo "Pushing ${TAGS[${idx}]}..."
+            if [[ "${idx}" -eq 0 ]]; then
+              podman push --digestfile "${DIGEST_FILE}" "localhost/${IMAGE_NAME}:build" "docker://${TAGS[${idx}]}"
+            else
+              podman push "localhost/${IMAGE_NAME}:build" "docker://${TAGS[${idx}]}"
+            fi
+          done
+
+          echo "digest=$(cat "${DIGEST_FILE}")" >> "${GITHUB_OUTPUT}"
+
+      - name: Prune old GHCR image versions
+        uses: dataaxiom/ghcr-cleanup-action@v1
+        with:
+          owner: ${{ steps.meta.outputs.owner }}
+          packages: ${{ steps.meta.outputs.package }}
+          keep-n-tagged: ${{ inputs.retention_count }}
+          exclude-tags: latest
+          delete-untagged: true

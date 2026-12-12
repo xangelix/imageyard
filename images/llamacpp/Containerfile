@@ -1,0 +1,70 @@
+ARG BASE_IMAGE=ghcr.io/xangelix/imageyard/arch/vulkan:latest
+
+FROM ghcr.io/archlinux/archlinux:base-devel AS builder
+
+ARG UPSTREAM_REPO=https://github.com/ggml-org/llama.cpp.git
+ARG UPSTREAM_REF=master
+
+RUN pacman -Syu --noconfirm --needed \
+        cmake \
+        ninja \
+        git \
+        curl \
+        openssl \
+        shaderc \
+        vulkan-headers \
+        spirv-headers \
+        vulkan-icd-loader && \
+    pacman -Scc --noconfirm
+
+WORKDIR /src
+
+# Blobless fetch preserves commit history for the real bXXXX build number
+# (used by --version and LLAMA_USE_PREBUILT_UI) without downloading old blobs.
+RUN git init && \
+    git remote add origin "${UPSTREAM_REPO}" && \
+    git fetch --filter=blob:none origin "${UPSTREAM_REF}" && \
+    git checkout --detach FETCH_HEAD
+
+RUN cmake -B build -G Ninja \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DBUILD_SHARED_LIBS=ON \
+        -DGGML_NATIVE=OFF \
+        -DGGML_BACKEND_DL=ON \
+        -DGGML_CPU_ALL_VARIANTS=ON \
+        -DGGML_BACKEND_DIR=/app \
+        -DGGML_VULKAN=ON \
+        -DLLAMA_BUILD_TESTS=OFF \
+        -DLLAMA_BUILD_EXAMPLES=OFF \
+        -DLLAMA_BUILD_APP=OFF \
+        -DLLAMA_BUILD_TOOLS=ON \
+        -DLLAMA_BUILD_SERVER=ON && \
+    cmake --build build -j "$(nproc)" && \
+    mkdir -p /out && \
+    find build/bin -maxdepth 1 -type f -executable -name 'llama-*' \
+        -exec cp -a {} /out/ \; && \
+    find build -path '*/CMakeFiles/*' -prune -o \
+        \( -type f -o -type l \) -name '*.so*' \
+        -exec cp -a {} /out/ \; && \
+    test -x /out/llama-server && \
+    test -f /out/libggml-vulkan.so && \
+    ls /out/libggml-cpu-*.so >/dev/null
+
+# Export-only stage: CI builds this target once and injects it via
+# `--build-context artifacts=<dir>` into each runtime base variant.
+FROM scratch AS artifacts
+COPY --from=builder /out/ /out/
+
+FROM ${BASE_IMAGE} AS runtime
+
+WORKDIR /app
+COPY --from=artifacts /out/ /app/
+
+ENV PATH="/app:${PATH}" \
+    LD_LIBRARY_PATH=/app \
+    LLAMA_ARG_HOST=0.0.0.0 \
+    LLAMA_ARG_PORT=8080
+
+EXPOSE 8080
+
+ENTRYPOINT ["/app/llama-server"]
