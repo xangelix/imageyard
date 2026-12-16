@@ -60,10 +60,10 @@ Minimal Arch Linux and CachyOS microarchitecture bases (`x86-64`, `x86-64-v3`, `
 
 | Image | Release Tags | Digest | Size | Built |
 | --- | --- | --- | ---: | --- |
-| [`arch/base`](https://github.com/users/xangelix/packages/container/package/imageyard%2Farch%2Fbase) | `latest`, `2026-12-15` | `sha256:614cf07cf99a` | 135.6 MiB | 2026-12-15 |
-| [`cachyos/v3/base`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fv3%2Fbase) | `latest`, `2026-12-15` | `sha256:6440e2f541ef` | 248.2 MiB | 2026-12-15 |
-| [`cachyos/v4/base`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fv4%2Fbase) | `latest`, `2026-12-15` | `sha256:678a27c598fa` | 247.4 MiB | 2026-12-15 |
-| [`cachyos/znver4/base`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fznver4%2Fbase) | `latest`, `2026-12-15` | `sha256:b71a32395cbd` | 241.6 MiB | 2026-12-15 |
+| [`arch/base`](https://github.com/users/xangelix/packages/container/package/imageyard%2Farch%2Fbase) | `latest`, `2026-12-16` | `sha256:9b01f6461ba8` | 139.6 MiB | 2026-12-16 |
+| [`cachyos/v3/base`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fv3%2Fbase) | `latest`, `2026-12-16` | `sha256:417e5a7be77f` | 249.8 MiB | 2026-12-16 |
+| [`cachyos/v4/base`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fv4%2Fbase) | `latest`, `2026-12-16` | `sha256:673a5b7aa06c` | 248.8 MiB | 2026-12-16 |
+| [`cachyos/znver4/base`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fznver4%2Fbase) | `latest`, `2026-12-16` | `sha256:11ab61cbb61c` | 246.5 MiB | 2026-12-16 |
 
 ### Linux — Vulkan & Inference
 
@@ -71,26 +71,26 @@ Minimal headless Vulkan runtimes and compile-once inference images (`llama.cpp`,
 
 | Image | Release Tags | Digest | Size | Built |
 | --- | --- | --- | ---: | --- |
-| [`arch/vulkan`](https://github.com/users/xangelix/packages/container/package/imageyard%2Farch%2Fvulkan) | `latest`, `2026-12-15` | `sha256:5d462ce4a201` | 217.8 MiB | 2026-12-15 |
-| [`cachyos/v3/vulkan`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fv3%2Fvulkan) | `latest`, `2026-12-15` | `sha256:d227b7443365` | 325.5 MiB | 2026-12-15 |
-| [`cachyos/v4/vulkan`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fv4%2Fvulkan) | `latest`, `2026-12-15` | `sha256:0be19b280725` | 403.4 MiB | 2026-12-15 |
-| [`cachyos/znver4/vulkan`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fznver4%2Fvulkan) | `latest`, `2026-12-15` | `sha256:0ade96c13778` | 403.4 MiB | 2026-12-15 |
-| [`arch/vulkan/llamacpp`](https://github.com/users/xangelix/packages/container/package/imageyard%2Farch%2Fvulkan%2Fllamacpp) | `latest`, `2026-12-15-a16e31e`, `2026-12-15`, `a16e31e` | `sha256:8880db473a13` | 243.5 MiB | 2026-12-15 |
-| [`cachyos/v3/vulkan/llamacpp`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fv3%2Fvulkan%2Fllamacpp) | `latest`, `2026-12-15-a16e31e`, `2026-12-15`, `a16e31e` | `sha256:26808b29632d` | 351.1 MiB | 2026-12-15 |
-| [`cachyos/v4/vulkan/llamacpp`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fv4%2Fvulkan%2Fllamacpp) | `latest`, `2026-12-15-a16e31e`, `2026-12-15`, `a16e31e` | `sha256:f746c323aa7b` | 429.1 MiB | 2026-12-15 |
-| [`cachyos/znver4/vulkan/llamacpp`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fznver4%2Fvulkan%2Fllamacpp) | `latest`, `2026-12-15-a16e31e`, `2026-12-15`, `a16e31e` | `sha256:c9fea3a34d56` | 429.0 MiB | 2026-12-15 |
-| [`arch/vulkan/whispercpp`](https://github.com/users/xangelix/packages/container/package/imageyard%2Farch%2Fvulkan%2Fwhispercpp) | `latest`, `2026-12-15-c331e9c`, `2026-12-15`, `c331e9c` | `sha256:1ea30a70a5ed` | 240.7 MiB | 2026-12-15 |
-| [`cachyos/v3/vulkan/whispercpp`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fv3%2Fvulkan%2Fwhispercpp) | `latest`, `2026-12-15-c331e9c`, `2026-12-15`, `c331e9c` | `sha256:3dbfe5b0aa4b` | 348.3 MiB | 2026-12-15 |
-| [`cachyos/v4/vulkan/whispercpp`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fv4%2Fvulkan%2Fwhispercpp) | `latest`, `2026-12-15-c331e9c`, `2026-12-15`, `c331e9c` | `sha256:f1feaae75eba` | 426.2 MiB | 2026-12-15 |
-| [`cachyos/znver4/vulkan/whispercpp`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fznver4%2Fvulkan%2Fwhispercpp) | `latest`, `2026-12-15-c331e9c`, `2026-12-15`, `c331e9c` | `sha256:bd06ca87113c` | 426.2 MiB | 2026-12-15 |
-| [`arch/vulkan/transcribecpp`](https://github.com/users/xangelix/packages/container/package/imageyard%2Farch%2Fvulkan%2Ftranscribecpp) | `latest`, `2026-12-15-fcdf11c`, `2026-12-15`, `fcdf11c` | `sha256:9f63a0eb963f` | 242.1 MiB | 2026-12-15 |
-| [`cachyos/v3/vulkan/transcribecpp`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fv3%2Fvulkan%2Ftranscribecpp) | `latest`, `2026-12-15-fcdf11c`, `2026-12-15`, `fcdf11c` | `sha256:89c76903f9b8` | 349.7 MiB | 2026-12-15 |
-| [`cachyos/v4/vulkan/transcribecpp`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fv4%2Fvulkan%2Ftranscribecpp) | `latest`, `2026-12-15-fcdf11c`, `2026-12-15`, `fcdf11c` | `sha256:ccb63c74e381` | 427.6 MiB | 2026-12-15 |
-| [`cachyos/znver4/vulkan/transcribecpp`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fznver4%2Fvulkan%2Ftranscribecpp) | `latest`, `2026-12-15-fcdf11c`, `2026-12-15`, `fcdf11c` | `sha256:c3f6a4262330` | 427.6 MiB | 2026-12-15 |
-| [`arch/vulkan/transcribecpp/jobs`](https://github.com/users/xangelix/packages/container/package/imageyard%2Farch%2Fvulkan%2Ftranscribecpp%2Fjobs) | `latest`, `2026-12-15-69bd848`, `2026-12-15`, `69bd848` | `sha256:fa8fb9bb9c1e` | 406.6 MiB | 2026-12-15 |
-| [`cachyos/v3/vulkan/transcribecpp/jobs`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fv3%2Fvulkan%2Ftranscribecpp%2Fjobs) | `latest`, `2026-12-15-69bd848`, `2026-12-15`, `69bd848` | `sha256:1110197f2128` | 533.6 MiB | 2026-12-15 |
-| [`cachyos/v4/vulkan/transcribecpp/jobs`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fv4%2Fvulkan%2Ftranscribecpp%2Fjobs) | `latest`, `2026-12-15-69bd848`, `2026-12-15`, `69bd848` | `sha256:117717baaff5` | 757.5 MiB | 2026-12-15 |
-| [`cachyos/znver4/vulkan/transcribecpp/jobs`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fznver4%2Fvulkan%2Ftranscribecpp%2Fjobs) | `latest`, `2026-12-15-69bd848`, `2026-12-15`, `69bd848` | `sha256:875b96341d33` | 760.2 MiB | 2026-12-15 |
+| [`arch/vulkan`](https://github.com/users/xangelix/packages/container/package/imageyard%2Farch%2Fvulkan) | `latest`, `2026-12-16` | `sha256:0bf4d2f71299` | 221.9 MiB | 2026-12-16 |
+| [`cachyos/v3/vulkan`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fv3%2Fvulkan) | `latest`, `2026-12-16` | `sha256:02c465ab36f0` | 327.1 MiB | 2026-12-16 |
+| [`cachyos/v4/vulkan`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fv4%2Fvulkan) | `latest`, `2026-12-16` | `sha256:ce65bc5e2e16` | 404.8 MiB | 2026-12-16 |
+| [`cachyos/znver4/vulkan`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fznver4%2Fvulkan) | `latest`, `2026-12-16` | `sha256:5c2564bd75a1` | 406.6 MiB | 2026-12-16 |
+| [`arch/vulkan/llamacpp`](https://github.com/users/xangelix/packages/container/package/imageyard%2Farch%2Fvulkan%2Fllamacpp) | `latest`, `2026-12-16-3f4c934`, `2026-12-16`, `3f4c934` | `sha256:94dbb2a34d3a` | 247.7 MiB | 2026-12-16 |
+| [`cachyos/v3/vulkan/llamacpp`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fv3%2Fvulkan%2Fllamacpp) | `latest`, `2026-12-16-3f4c934`, `2026-12-16`, `3f4c934` | `sha256:08d97b1a2d0c` | 352.9 MiB | 2026-12-16 |
+| [`cachyos/v4/vulkan/llamacpp`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fv4%2Fvulkan%2Fllamacpp) | `latest`, `2026-12-16-3f4c934`, `2026-12-16`, `3f4c934` | `sha256:e18b9a695c00` | 430.7 MiB | 2026-12-16 |
+| [`cachyos/znver4/vulkan/llamacpp`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fznver4%2Fvulkan%2Fllamacpp) | `latest`, `2026-12-16-3f4c934`, `2026-12-16`, `3f4c934` | `sha256:250e6a1f697c` | 432.5 MiB | 2026-12-16 |
+| [`arch/vulkan/whispercpp`](https://github.com/users/xangelix/packages/container/package/imageyard%2Farch%2Fvulkan%2Fwhispercpp) | `latest`, `2026-12-16-c331e9c`, `2026-12-16`, `c331e9c` | `sha256:d783172f4c42` | 244.7 MiB | 2026-12-16 |
+| [`cachyos/v3/vulkan/whispercpp`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fv3%2Fvulkan%2Fwhispercpp) | `latest`, `2026-12-16-c331e9c`, `2026-12-16`, `c331e9c` | `sha256:d53fe2f8ee69` | 349.9 MiB | 2026-12-16 |
+| [`cachyos/v4/vulkan/whispercpp`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fv4%2Fvulkan%2Fwhispercpp) | `latest`, `2026-12-16-c331e9c`, `2026-12-16`, `c331e9c` | `sha256:67707a07e642` | 427.7 MiB | 2026-12-16 |
+| [`cachyos/znver4/vulkan/whispercpp`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fznver4%2Fvulkan%2Fwhispercpp) | `latest`, `2026-12-16-c331e9c`, `2026-12-16`, `c331e9c` | `sha256:1c4bfeb7db57` | 429.4 MiB | 2026-12-16 |
+| [`arch/vulkan/transcribecpp`](https://github.com/users/xangelix/packages/container/package/imageyard%2Farch%2Fvulkan%2Ftranscribecpp) | `latest`, `2026-12-16-fcdf11c`, `2026-12-16`, `fcdf11c` | `sha256:962b2df12393` | 246.1 MiB | 2026-12-16 |
+| [`cachyos/v3/vulkan/transcribecpp`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fv3%2Fvulkan%2Ftranscribecpp) | `latest`, `2026-12-16-fcdf11c`, `2026-12-16`, `fcdf11c` | `sha256:3e744d0d09b6` | 351.3 MiB | 2026-12-16 |
+| [`cachyos/v4/vulkan/transcribecpp`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fv4%2Fvulkan%2Ftranscribecpp) | `latest`, `2026-12-16-fcdf11c`, `2026-12-16`, `fcdf11c` | `sha256:7774eda8954f` | 429.1 MiB | 2026-12-16 |
+| [`cachyos/znver4/vulkan/transcribecpp`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fznver4%2Fvulkan%2Ftranscribecpp) | `latest`, `2026-12-16-fcdf11c`, `2026-12-16`, `fcdf11c` | `sha256:7d5ed09705f6` | 430.8 MiB | 2026-12-16 |
+| [`arch/vulkan/transcribecpp/jobs`](https://github.com/users/xangelix/packages/container/package/imageyard%2Farch%2Fvulkan%2Ftranscribecpp%2Fjobs) | `latest`, `2026-12-16-35690db`, `2026-12-16`, `35690db` | `sha256:0e6b356fb1f7` | 410.9 MiB | 2026-12-16 |
+| [`cachyos/v3/vulkan/transcribecpp/jobs`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fv3%2Fvulkan%2Ftranscribecpp%2Fjobs) | `latest`, `2026-12-16-35690db`, `2026-12-16`, `35690db` | `sha256:669e97f0918d` | 535.7 MiB | 2026-12-16 |
+| [`cachyos/v4/vulkan/transcribecpp/jobs`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fv4%2Fvulkan%2Ftranscribecpp%2Fjobs) | `latest`, `2026-12-16-35690db`, `2026-12-16`, `35690db` | `sha256:acdc33067c9a` | 761.4 MiB | 2026-12-16 |
+| [`cachyos/znver4/vulkan/transcribecpp/jobs`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fznver4%2Fvulkan%2Ftranscribecpp%2Fjobs) | `latest`, `2026-12-16-35690db`, `2026-12-16`, `35690db` | `sha256:04065d772e45` | 764.4 MiB | 2026-12-16 |
 
 ### Linux — Dev, ROCm, Rust & IDE
 
@@ -98,23 +98,23 @@ Interactive development environments (`tux` user, `base-devel`, Chaotic-AUR, `pa
 
 | Image | Release Tags | Digest | Size | Built |
 | --- | --- | --- | ---: | --- |
-| [`arch/dev`](https://github.com/users/xangelix/packages/container/package/imageyard%2Farch%2Fdev) | `latest`, `2026-12-15` | `sha256:5edf3a85e4ec` | 332.1 MiB | 2026-12-15 |
-| [`cachyos/v3/dev`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fv3%2Fdev) | `latest`, `2026-12-15` | `sha256:822719091dfa` | 457.7 MiB | 2026-12-15 |
-| [`cachyos/v4/dev`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fv4%2Fdev) | `latest`, `2026-12-15` | `sha256:ef9808b118ad` | 645.9 MiB | 2026-12-15 |
-| [`cachyos/znver4/dev`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fznver4%2Fdev) | `latest`, `2026-12-15` | `sha256:7813f94d06cc` | 638.6 MiB | 2026-12-15 |
-| [`arch/rocm`](https://github.com/users/xangelix/packages/container/package/imageyard%2Farch%2Frocm) | `latest`, `2026-12-15` | `sha256:1e4a7f7ac337` | 11.69 GiB | 2026-12-15 |
-| [`arch/dev/rust`](https://github.com/users/xangelix/packages/container/package/imageyard%2Farch%2Fdev%2Frust) | `latest`, `2026-12-15` | `sha256:6b09e67d5ab3` | 1.25 GiB | 2026-12-15 |
-| [`cachyos/v3/dev/rust`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fv3%2Fdev%2Frust) | `latest`, `2026-12-15` | `sha256:29998266e67a` | 1.37 GiB | 2026-12-15 |
-| [`cachyos/v4/dev/rust`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fv4%2Fdev%2Frust) | `latest`, `2026-12-15` | `sha256:89aa2c9a74ad` | 1.56 GiB | 2026-12-15 |
-| [`cachyos/znver4/dev/rust`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fznver4%2Fdev%2Frust) | `latest`, `2026-12-15` | `sha256:8d05d4d9b2fb` | 1.55 GiB | 2026-12-15 |
-| [`arch/dev/rust-common`](https://github.com/users/xangelix/packages/container/package/imageyard%2Farch%2Fdev%2Frust-common) | `latest`, `2026-12-15` | `sha256:3aee34db5081` | 2.13 GiB | 2026-12-15 |
-| [`cachyos/v3/dev/rust-common`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fv3%2Fdev%2Frust-common) | `latest`, `2026-12-15` | `sha256:ebf5ac106f2b` | 2.25 GiB | 2026-12-15 |
-| [`cachyos/v4/dev/rust-common`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fv4%2Fdev%2Frust-common) | `latest`, `2026-12-15` | `sha256:785698c7e530` | 2.99 GiB | 2026-12-15 |
-| [`cachyos/znver4/dev/rust-common`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fznver4%2Fdev%2Frust-common) | `latest`, `2026-12-15` | `sha256:ab6163689f6b` | 2.99 GiB | 2026-12-15 |
-| [`arch/dev/rust-common/code-server`](https://github.com/users/xangelix/packages/container/package/imageyard%2Farch%2Fdev%2Frust-common%2Fcode-server) | `latest`, `2026-12-15` | `sha256:10f1e8d2073b` | 2.74 GiB | 2026-12-15 |
-| [`cachyos/v3/dev/rust-common/code-server`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fv3%2Fdev%2Frust-common%2Fcode-server) | `latest`, `2026-12-15` | `sha256:74fe29254d3d` | 2.86 GiB | 2026-12-15 |
-| [`cachyos/v4/dev/rust-common/code-server`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fv4%2Fdev%2Frust-common%2Fcode-server) | `latest`, `2026-12-15` | `sha256:f1ccd37347e6` | 3.61 GiB | 2026-12-15 |
-| [`cachyos/znver4/dev/rust-common/code-server`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fznver4%2Fdev%2Frust-common%2Fcode-server) | `latest`, `2026-12-15` | `sha256:5630c7644ae1` | 3.59 GiB | 2026-12-15 |
+| [`arch/dev`](https://github.com/users/xangelix/packages/container/package/imageyard%2Farch%2Fdev) | `latest`, `2026-12-16` | `sha256:bbbbdee89266` | 336.2 MiB | 2026-12-16 |
+| [`cachyos/v3/dev`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fv3%2Fdev) | `latest`, `2026-12-16` | `sha256:db4678691781` | 459.3 MiB | 2026-12-16 |
+| [`cachyos/v4/dev`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fv4%2Fdev) | `latest`, `2026-12-16` | `sha256:ef9ea7ee196e` | 647.4 MiB | 2026-12-16 |
+| [`cachyos/znver4/dev`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fznver4%2Fdev) | `latest`, `2026-12-16` | `sha256:d44898c122ad` | 642.0 MiB | 2026-12-16 |
+| [`arch/rocm`](https://github.com/users/xangelix/packages/container/package/imageyard%2Farch%2Frocm) | `latest`, `2026-12-16` | `sha256:24fbbb8f8295` | 11.69 GiB | 2026-12-16 |
+| [`arch/dev/rust`](https://github.com/users/xangelix/packages/container/package/imageyard%2Farch%2Fdev%2Frust) | `latest`, `2026-12-16` | `sha256:059219f7b48b` | 1.26 GiB | 2026-12-16 |
+| [`cachyos/v3/dev/rust`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fv3%2Fdev%2Frust) | `latest`, `2026-12-16` | `sha256:2950c3d359c4` | 1.38 GiB | 2026-12-16 |
+| [`cachyos/v4/dev/rust`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fv4%2Fdev%2Frust) | `latest`, `2026-12-16` | `sha256:1e50d3b14e25` | 1.56 GiB | 2026-12-16 |
+| [`cachyos/znver4/dev/rust`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fznver4%2Fdev%2Frust) | `latest`, `2026-12-16` | `sha256:08b729ace76b` | 1.56 GiB | 2026-12-16 |
+| [`arch/dev/rust-common`](https://github.com/users/xangelix/packages/container/package/imageyard%2Farch%2Fdev%2Frust-common) | `latest`, `2026-12-16` | `sha256:dadb431274d6` | 2.13 GiB | 2026-12-16 |
+| [`cachyos/v3/dev/rust-common`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fv3%2Fdev%2Frust-common) | `latest`, `2026-12-16` | `sha256:91cd47d2ae62` | 2.25 GiB | 2026-12-16 |
+| [`cachyos/v4/dev/rust-common`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fv4%2Fdev%2Frust-common) | `latest`, `2026-12-16` | `sha256:2dff0b4fbbfd` | 2.99 GiB | 2026-12-16 |
+| [`cachyos/znver4/dev/rust-common`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fznver4%2Fdev%2Frust-common) | `latest`, `2026-12-16` | `sha256:6e93644540d7` | 2.99 GiB | 2026-12-16 |
+| [`arch/dev/rust-common/code-server`](https://github.com/users/xangelix/packages/container/package/imageyard%2Farch%2Fdev%2Frust-common%2Fcode-server) | `latest`, `2026-12-16` | `sha256:847f6b74ff00` | 2.75 GiB | 2026-12-16 |
+| [`cachyos/v3/dev/rust-common/code-server`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fv3%2Fdev%2Frust-common%2Fcode-server) | `latest`, `2026-12-16` | `sha256:5551be1390b3` | 2.87 GiB | 2026-12-16 |
+| [`cachyos/v4/dev/rust-common/code-server`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fv4%2Fdev%2Frust-common%2Fcode-server) | `latest`, `2026-12-16` | `sha256:edde04ed8ec9` | 3.59 GiB | 2026-12-16 |
+| [`cachyos/znver4/dev/rust-common/code-server`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fznver4%2Fdev%2Frust-common%2Fcode-server) | `latest`, `2026-12-16` | `sha256:d346cdfbbe32` | 3.61 GiB | 2026-12-16 |
 
 ### Windows — MSVC & Rust (Server Core LTSC 2025)
 
@@ -139,47 +139,47 @@ Offline-provisioned macOS 26 Tart VM images pushed as OCI artifacts (pull with `
 <summary>Full pinned digests (SHA-256)</summary>
 
 ```text
-ghcr.io/xangelix/imageyard/arch/base@sha256:614cf07cf99a7ad491806d467fc42dbea87b36776af122ba0649ae4ff3b9d8f3
-ghcr.io/xangelix/imageyard/cachyos/v3/base@sha256:6440e2f541efefc7e99c4d27b9e4a489008ed7a1ae08f0dab6233b301fcd511d
-ghcr.io/xangelix/imageyard/cachyos/v4/base@sha256:678a27c598faab34e07008ca4dbd2e4a8137b5653490ed8d66aa751a2a99af66
-ghcr.io/xangelix/imageyard/cachyos/znver4/base@sha256:b71a32395cbd9d6652520c11892aea21b923b98649eb56349f0d67c847fca9c4
-ghcr.io/xangelix/imageyard/arch/vulkan@sha256:5d462ce4a2010ecf6f78d5c60a5197a094a9a815bbf89990cc354f5e707ab1af
-ghcr.io/xangelix/imageyard/cachyos/v3/vulkan@sha256:d227b7443365e5764ca93a7f6c73bfeae38dc83957c7e78a7c49d6e8283c3d7d
-ghcr.io/xangelix/imageyard/cachyos/v4/vulkan@sha256:0be19b28072500f0bed31138691d1a44e89ff6ffc61bcf651b26482ffbdf29e7
-ghcr.io/xangelix/imageyard/cachyos/znver4/vulkan@sha256:0ade96c13778e18037d25f95f504285d1472c4f1f2b53afb8d772dbc3e60c246
-ghcr.io/xangelix/imageyard/arch/vulkan/llamacpp@sha256:8880db473a1389478136ec801e792c80531d48979580e30edd4fcf0786ce8a74
-ghcr.io/xangelix/imageyard/cachyos/v3/vulkan/llamacpp@sha256:26808b29632dd4e5cd8ffa17540bf5ef431e1f14678889d979f1ce04d209c352
-ghcr.io/xangelix/imageyard/cachyos/v4/vulkan/llamacpp@sha256:f746c323aa7bad562bd527ff25f136751a4edba9526802472c4b1d4ae1989420
-ghcr.io/xangelix/imageyard/cachyos/znver4/vulkan/llamacpp@sha256:c9fea3a34d5671b37433b80e0dff90b5b510a13db7799006ee907afc853f55d5
-ghcr.io/xangelix/imageyard/arch/vulkan/whispercpp@sha256:1ea30a70a5ed99b651440d6755b8c7a7509bc3ada1c0e07c4aa9c57ede34e035
-ghcr.io/xangelix/imageyard/cachyos/v3/vulkan/whispercpp@sha256:3dbfe5b0aa4b371861181f0965899a6768a4c3d7f2c25527b6c6c64e06c317db
-ghcr.io/xangelix/imageyard/cachyos/v4/vulkan/whispercpp@sha256:f1feaae75ebab7afe2d24b07f7a443798314b1a1ae8af4c1dbf28dca36d350b8
-ghcr.io/xangelix/imageyard/cachyos/znver4/vulkan/whispercpp@sha256:bd06ca87113c819fd42e957ed9e75718558ee1f4e426e594707da16d6808539e
-ghcr.io/xangelix/imageyard/arch/vulkan/transcribecpp@sha256:9f63a0eb963f87949641b2045950d85442a9715b0add77b4c4b585deb85d3e7b
-ghcr.io/xangelix/imageyard/cachyos/v3/vulkan/transcribecpp@sha256:89c76903f9b81b321071ff4c9c4aca41a73ef1efc79c78f3d70624ad8d5330d3
-ghcr.io/xangelix/imageyard/cachyos/v4/vulkan/transcribecpp@sha256:ccb63c74e3816de1104c22aabb043da70ff826449a53dccfd818b4d0b102a5ec
-ghcr.io/xangelix/imageyard/cachyos/znver4/vulkan/transcribecpp@sha256:c3f6a4262330a73a32897a849178b951254140845c4a9478915b8dd68fed3cfb
-ghcr.io/xangelix/imageyard/arch/vulkan/transcribecpp/jobs@sha256:fa8fb9bb9c1e3b66b8e347a13ab2d73b8ffdf0cea62eb90af64af9082734afc6
-ghcr.io/xangelix/imageyard/cachyos/v3/vulkan/transcribecpp/jobs@sha256:1110197f21282419385825e8a2620e4ce967765070cdf77619fb623ca8c64b90
-ghcr.io/xangelix/imageyard/cachyos/v4/vulkan/transcribecpp/jobs@sha256:117717baaff5ae9dc95e06b33a37b8a7c1a1e46ad702ecc6a89817f16b5414cd
-ghcr.io/xangelix/imageyard/cachyos/znver4/vulkan/transcribecpp/jobs@sha256:875b96341d33136e060e53b7c14b86cde39dba242c580adace5a73ba03feafce
-ghcr.io/xangelix/imageyard/arch/dev@sha256:5edf3a85e4ec35283be80d44eb47214cc41f13ca232d8d6d6ffc131447a8b106
-ghcr.io/xangelix/imageyard/cachyos/v3/dev@sha256:822719091dfab275ccb563f2e9671cca50145ec941382db46025055262704c2e
-ghcr.io/xangelix/imageyard/cachyos/v4/dev@sha256:ef9808b118adb8a96c25d2baf4aa668aec31a8e8fe566a9905a78ea2ba8de25b
-ghcr.io/xangelix/imageyard/cachyos/znver4/dev@sha256:7813f94d06cc04b729bc0b6174f481e28d74bb7ec307010305680650b677859b
-ghcr.io/xangelix/imageyard/arch/rocm@sha256:1e4a7f7ac337f7863724e4967b9047d929a69617354f50425f95da487452e13d
-ghcr.io/xangelix/imageyard/arch/dev/rust@sha256:6b09e67d5ab3ca8ed9ea1b069a2e1b963c4d1c866a994c8ac5006c7321e8e3ff
-ghcr.io/xangelix/imageyard/cachyos/v3/dev/rust@sha256:29998266e67a91a2ab43ea94ffecbdda04cbc8ed515464f9b25d41378f6dab61
-ghcr.io/xangelix/imageyard/cachyos/v4/dev/rust@sha256:89aa2c9a74ad089fce4444cc440ad6876c42ed5ef01b931d99d48317995b4e67
-ghcr.io/xangelix/imageyard/cachyos/znver4/dev/rust@sha256:8d05d4d9b2fb136bc88b8400e9416491bdaf2ea5384e0074c8581fa0aa3f8ad0
-ghcr.io/xangelix/imageyard/arch/dev/rust-common@sha256:3aee34db508152a0760a19a6b0f27faa7c3471b0453c2599ae5fba58e23427a1
-ghcr.io/xangelix/imageyard/cachyos/v3/dev/rust-common@sha256:ebf5ac106f2bbc7e5ae17d9026d9ed6a970d0d5d7a3f0e8874094886acdb8202
-ghcr.io/xangelix/imageyard/cachyos/v4/dev/rust-common@sha256:785698c7e53037e9eda95dd37fd1b8a8dd177813a4a21bcd5b656ad641d3a2ed
-ghcr.io/xangelix/imageyard/cachyos/znver4/dev/rust-common@sha256:ab6163689f6bf6b81213ec5817c3e05ce30c8f7d316cdba0c080d1f9a922ad07
-ghcr.io/xangelix/imageyard/arch/dev/rust-common/code-server@sha256:10f1e8d2073bb39b14f40768b7a5b733346dafd82bba93bfdb58aa9d9c0c63a1
-ghcr.io/xangelix/imageyard/cachyos/v3/dev/rust-common/code-server@sha256:74fe29254d3dd36a6698534cd6067b1dfefa7a8bef5604c7c496ac951892b479
-ghcr.io/xangelix/imageyard/cachyos/v4/dev/rust-common/code-server@sha256:f1ccd37347e68e6b9f6d0332e6372f7e5eae00daef8babb4fbec076972c1d0bb
-ghcr.io/xangelix/imageyard/cachyos/znver4/dev/rust-common/code-server@sha256:5630c7644ae1b42fbb8ff180f100d6c6102be65038d6e6126bcdf90427ff43c7
+ghcr.io/xangelix/imageyard/arch/base@sha256:9b01f6461ba8fe8e785d249b8241d97f2de2f299dff153cc7307e283c8becca4
+ghcr.io/xangelix/imageyard/cachyos/v3/base@sha256:417e5a7be77f88acaf9f2537607071f6c81fc6fc6f47bd16789cc2100bc24509
+ghcr.io/xangelix/imageyard/cachyos/v4/base@sha256:673a5b7aa06ccad6bfffe7a35c8231d7a7318285a68755391dff092326bb1593
+ghcr.io/xangelix/imageyard/cachyos/znver4/base@sha256:11ab61cbb61ce6a0ccbdcc364be2d3718635976ea4615809142796d360399823
+ghcr.io/xangelix/imageyard/arch/vulkan@sha256:0bf4d2f712996b434fe0d03fa4999c11702cfedd191eea52c39bbd83b9f32f09
+ghcr.io/xangelix/imageyard/cachyos/v3/vulkan@sha256:02c465ab36f0c4ef397658fecb538058b3c0f8733b0e0b7811ba48dfaa4f7786
+ghcr.io/xangelix/imageyard/cachyos/v4/vulkan@sha256:ce65bc5e2e16d1c2f820a1c61313ea418d6097db0311ad9abb10a93ddd1d5a4d
+ghcr.io/xangelix/imageyard/cachyos/znver4/vulkan@sha256:5c2564bd75a181ea69e26eeeef8f43c0c5cdfd1ed546bba99f54541eef5b54d8
+ghcr.io/xangelix/imageyard/arch/vulkan/llamacpp@sha256:94dbb2a34d3a2eeb7b979e524d63161e9e61568b8a6edaa89ac10ec1d24d2557
+ghcr.io/xangelix/imageyard/cachyos/v3/vulkan/llamacpp@sha256:08d97b1a2d0c9fe9561f594deab5f2525c28f73e2bd94eb83b176f01588f6dd6
+ghcr.io/xangelix/imageyard/cachyos/v4/vulkan/llamacpp@sha256:e18b9a695c006e41acc1fcbc12012963a4ff309ac0741e3f78b8f1194490473f
+ghcr.io/xangelix/imageyard/cachyos/znver4/vulkan/llamacpp@sha256:250e6a1f697c287c0534032b17301c820e0aa7448edcd23c7da2b00fb9354a41
+ghcr.io/xangelix/imageyard/arch/vulkan/whispercpp@sha256:d783172f4c4284b5ef78655b7ad132059f7c926c1058b42aeabfeb8c111fadbf
+ghcr.io/xangelix/imageyard/cachyos/v3/vulkan/whispercpp@sha256:d53fe2f8ee69bf50f598e8a55a0a078440bb2a107d051373098e07ff7926b256
+ghcr.io/xangelix/imageyard/cachyos/v4/vulkan/whispercpp@sha256:67707a07e6425f56f55762abce94dda758f4ac446965a44480d9daa862eb00af
+ghcr.io/xangelix/imageyard/cachyos/znver4/vulkan/whispercpp@sha256:1c4bfeb7db574f47b3c8c341d85a0edcdab86ca534b17cada0e001f460bd7276
+ghcr.io/xangelix/imageyard/arch/vulkan/transcribecpp@sha256:962b2df123932e09716e158b976368d6f26a5b30a700ea9e9e2077a0d5589ebc
+ghcr.io/xangelix/imageyard/cachyos/v3/vulkan/transcribecpp@sha256:3e744d0d09b63e87de03b9dac94ad9de259083735fc684b384071ab4e5ba59f9
+ghcr.io/xangelix/imageyard/cachyos/v4/vulkan/transcribecpp@sha256:7774eda8954ffa76667a8fde087d0beb1fc569c752cd18f0a2421bdfda21adc7
+ghcr.io/xangelix/imageyard/cachyos/znver4/vulkan/transcribecpp@sha256:7d5ed09705f66209affed5e4fd82a1bcaceefec083d8403ff692822deea70b4f
+ghcr.io/xangelix/imageyard/arch/vulkan/transcribecpp/jobs@sha256:0e6b356fb1f774cb4f4bbf18d8babea33cededa2d4179379e80b5bb3d9a96422
+ghcr.io/xangelix/imageyard/cachyos/v3/vulkan/transcribecpp/jobs@sha256:669e97f0918dc74c4407c05d69ee1c424f6f5816f73d7f5e1db933f6752cf598
+ghcr.io/xangelix/imageyard/cachyos/v4/vulkan/transcribecpp/jobs@sha256:acdc33067c9ae19e0d1467caeabbbd6614847f7cd87cb6e2b81d73f73b0a31b3
+ghcr.io/xangelix/imageyard/cachyos/znver4/vulkan/transcribecpp/jobs@sha256:04065d772e45fef5b5599ca1d95642b8326a828f87c4cca2a45cfb0e5d657c0f
+ghcr.io/xangelix/imageyard/arch/dev@sha256:bbbbdee8926676d0ca83d56ed68e85dffec43a47afaba6690a7fe3dd809156ff
+ghcr.io/xangelix/imageyard/cachyos/v3/dev@sha256:db4678691781c4a8e5b43e575c39cc17eedbd8b1058c88e933415abfc54d5aa8
+ghcr.io/xangelix/imageyard/cachyos/v4/dev@sha256:ef9ea7ee196e42e16fed97477f8cf5a57b1aacfdb3e44da32fdd9e76cd3853a5
+ghcr.io/xangelix/imageyard/cachyos/znver4/dev@sha256:d44898c122ad8c5b955dfa6453e5b1152bbfaa3c4c2d86d41a405c217a757623
+ghcr.io/xangelix/imageyard/arch/rocm@sha256:24fbbb8f8295009d7ee5748cd4595ecf598e3674593218ae46cfa3eeaf7d51fe
+ghcr.io/xangelix/imageyard/arch/dev/rust@sha256:059219f7b48b7c5990f671c90ac194cff0ca83d93be8326addca11e658555057
+ghcr.io/xangelix/imageyard/cachyos/v3/dev/rust@sha256:2950c3d359c441d142e8f5c95a198f13a6c979826071128d2c72f4783fe0cd78
+ghcr.io/xangelix/imageyard/cachyos/v4/dev/rust@sha256:1e50d3b14e25cc42a49074956cad03f335b5596b139871877e3203ad80a47d90
+ghcr.io/xangelix/imageyard/cachyos/znver4/dev/rust@sha256:08b729ace76b774bad0680b1c89d5033ad2d820dd7d24a69846e66363cf57e3b
+ghcr.io/xangelix/imageyard/arch/dev/rust-common@sha256:dadb431274d66b2c7850d3db10a73cb16a375e1433a8ac1803650b9135ef261a
+ghcr.io/xangelix/imageyard/cachyos/v3/dev/rust-common@sha256:91cd47d2ae62a5185a0ba180b409f76450c0008983dce70be7d9df7d9e8e2207
+ghcr.io/xangelix/imageyard/cachyos/v4/dev/rust-common@sha256:2dff0b4fbbfd470defcae9b481cb87243781674ae19861af9468cffaf169bda9
+ghcr.io/xangelix/imageyard/cachyos/znver4/dev/rust-common@sha256:6e93644540d76b4b0857b7b2d9844118ffbd632d277f4a4d381446584927deca
+ghcr.io/xangelix/imageyard/arch/dev/rust-common/code-server@sha256:847f6b74ff00895dd0cd4deaec8dd0cf69c988393797d2d677077918278ef523
+ghcr.io/xangelix/imageyard/cachyos/v3/dev/rust-common/code-server@sha256:5551be1390b3490e5e4fe0269852653fe1101e901083784873797038683c6640
+ghcr.io/xangelix/imageyard/cachyos/v4/dev/rust-common/code-server@sha256:edde04ed8ec961e85f785c517c3357fd319b62c69de9d653b7b9d19ba2477be2
+ghcr.io/xangelix/imageyard/cachyos/znver4/dev/rust-common/code-server@sha256:d346cdfbbe32ba4a422f6bbac12f45739af23c0c4a068b25ad30db316f1b9cd5
 ghcr.io/xangelix/imageyard/windows/base@sha256:0d4721df0fa89de36c42282f1e8e31600c4ed87c651999ffa6eac6a40cad22fd
 ghcr.io/xangelix/imageyard/windows/msvc@sha256:399f941d7487c974d7dce91944e3f4715421b61f778601a08a68fbd92ecdcb80
 ghcr.io/xangelix/imageyard/windows/msvc/rust@sha256:7e844ba62b6dd65fa354962d748f801315a28ec1416196601b792d561650a882
