@@ -60,7 +60,7 @@ Minimal Arch Linux and CachyOS microarchitecture bases (`x86-64`, `x86-64-v3`, `
 
 | Image | Release Tags | Digest | Size | Built |
 | --- | --- | --- | ---: | --- |
-| [`arch/base`](https://github.com/users/xangelix/packages/container/package/imageyard%2Farch%2Fbase) | `latest`, `2026-12-25` | `sha256:89e760438e11` | 151.2 MiB | 2026-12-25 |
+| [`arch/base`](https://github.com/users/xangelix/packages/container/package/imageyard%2Farch%2Fbase) | `latest`, `2026-12-26` | `sha256:9667f99a3a6d` | 133.3 MiB | 2026-12-26 |
 | [`cachyos/v3/base`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fv3%2Fbase) | `latest`, `2026-12-25` | `sha256:428da3d8f407` | 258.5 MiB | 2026-12-25 |
 | [`cachyos/v4/base`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fv4%2Fbase) | `latest`, `2026-12-25` | `sha256:e2f12a82f5f3` | 257.7 MiB | 2026-12-25 |
 | [`cachyos/znver4/base`](https://github.com/users/xangelix/packages/container/package/imageyard%2Fcachyos%2Fznver4%2Fbase) | `latest`, `2026-12-25` | `sha256:a0e7c547846e` | 255.6 MiB | 2026-12-25 |
@@ -139,7 +139,7 @@ Offline-provisioned macOS 26 Tart VM images pushed as OCI artifacts (pull with `
 <summary>Full pinned digests (SHA-256)</summary>
 
 ```text
-ghcr.io/xangelix/imageyard/arch/base@sha256:89e760438e11fc420d33c199d1dd157caaa243f6832c913d571cbe0e3b734da7
+ghcr.io/xangelix/imageyard/arch/base@sha256:9667f99a3a6d7643b9b8caacfd8240a5da1896a46cc95b016b92ea73147ac8f5
 ghcr.io/xangelix/imageyard/cachyos/v3/base@sha256:428da3d8f4073a042acd3f3f01f3ac7ed982d1246b96c260ae03616dfc48534e
 ghcr.io/xangelix/imageyard/cachyos/v4/base@sha256:e2f12a82f5f36168da5c81aa07ef73c7a0f4dba8a262efcf8bbcf6451befadbb
 ghcr.io/xangelix/imageyard/cachyos/znver4/base@sha256:a0e7c547846edc3724760b359465c171e7ace51b3465c4c05eedd2229c893ef0
